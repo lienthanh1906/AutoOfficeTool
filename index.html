@@ -319,14 +319,14 @@
   const PLANNED_TOOLS = [
     {
       file: "tach-excel.html",
-      path: "tools/tach-excel.html",
+      path: "Tools/tach-excel.html",
       title: "Tách File Excel Theo Phòng Ban / Nhóm",
       category: "Xử lý Excel",
       desc: "Tải lên 1 file Excel tổng, tự động lọc và tách thành gói ZIP chứa các file riêng cho từng phòng ban, giữ nguyên dòng tiêu đề."
     },
     {
       file: "gop-grab.html",
-      path: "tools/gop-grab.html",
+      path: "Tools/gop-grab.html",
       title: "Gộp & Chuẩn Hóa Báo Cáo Grab",
       category: "Kế toán - Thanh toán",
       desc: "Ghép 2 bảng báo cáo Grab Chở người và Grab Giao hàng thành 1 bảng thanh toán chuẩn duy nhất."
@@ -370,7 +370,7 @@
     const { owner, repo, branch, token } = getRepoInfo();
     let githubFilesMap = new Map();
 
-    // Bước 1: Quét thư mục tools/ trên GitHub API để lấy danh sách file & metadata
+    // Bước 1: Quét thư mục Tools/ trên GitHub API để lấy danh sách file & metadata
     if (owner && repo) {
       try {
         const headers = { "Accept": "application/vnd.github.v3+json" };
