@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công cụ tách file Excel theo nhóm / phòng ban</title>
+  <!-- Thư viện SheetJS và JSZip qua CDN -->
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TbcNX2caQ0-Y_Hw1oJmGaeaJUNqnIta_lCCHnWPO7q8ACKAW0o18NpDcQwY-ZWNbsBgTmdMbFTbeeiHcub_KcgnucYBTHh2W4t5JZHew0SFD4KHmvZz8ZjNy3ZTeEUE7E8Jm9Qvdt6iskHWrkilvb_wtnDwSkp_50eMnHhUnfblJZ6R1XmfikzUhnJLTo1Jxro9ATiN7LmtjK4JVVq8qdxfGWeKo_31glvZLvgdLrw_q5hqOKeKzEY8BYHQvj1ecegPgvn-JXyyDRQDnZV1zX2LfKCGGd2YAYC7BtQP7nCS3_wvfT6dJm7ch_PNi1LDP" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaU1EQXlNV1V4TXpCaU9XWTRNMlE0TURBd05qWXhZbUl6TnpFd09HVTBaVEF4TlRZNE1qZGpaVFl3WXpaalptSVNDeElIRUxxTWc2aU1DQmdCJmZpbGVuYW1lPXRhY2gtZXhjZWwuaHRtbCZvcGk9MTAzMTM1MDUw"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+      display: flex; justify-content: center;
+    }
+    .container {
+      width: 100%; max-width: 780px; background: var(--card);
+      border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #0f172a; }
+    .subtitle { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+    
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 36px 20px;
+      text-align: center; cursor: pointer; transition: all 0.2s; background: #f1f5f9;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary); background: #eff6ff;
+    }
+    .dropzone p { margin: 8px 0 0; font-size: 15px; font-weight: 500; }
+    .dropzone span { font-size: 13px; color: var(--muted); }
+    
+    /* Controls */
+    .controls {
+      display: none; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0;
+    }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 13px; font-weight: 600; color: #334155; }
+    select, input[type="number"], input[type="text"] {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 14px; outline: none; background: #fff;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+    
+    .checkbox-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 14px;
+    }
+    
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: var(--primary); color: #fff; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    
+    /* Preview */
+    .preview-box {
+      margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; padding: 14px; max-height: 240px; overflow-y: auto;
+    }
+    .preview-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: #334155; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: #e0e7ff; color: #1e40af; padding: 4px 10px;
+      border-radius: 6px; font-size: 13px; font-weight: 500;
+    }
+    .status {
+      margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--success); text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Tách File Excel Theo Phòng Ban / Nhóm</h1>
+  <p class="subtitle">Xử lý trực tiếp trên trình duyệt — Dữ liệu không tải lên máy chủ bên ngoài.</p>
+
+  <div class="dropzone" id="dropzone">
+    <svg width="36" height="36" fill="none" stroke="#2563eb" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+    </svg>
+    <p id="fileNameDisplay">Kéo thả file Excel (.xlsx, .xls, .csv) vào đây hoặc bấm để chọn</p>
+    <span>Hỗ trợ giữ nguyên các dòng tiêu đề phía trên bảng dữ liệu</span>
+    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden />
+  </div>
+
+  <div class="controls" id="controls">
+    <div class="grid">
+      <div class="form-group">
+        <label for="sheetSelect">1. Chọn Sheet dữ liệu</label>
+        <select id="sheetSelect"></select>
+      </div>
+      <div class="form-group">
+        <label for="headerRowInput">2. Dòng chứa tiêu đề cột (số thứ tự dòng)</label>
+        <input type="number" id="headerRowInput" value="1" min="1" />
+      </div>
+      <div class="form-group">
+        <label for="columnSelect">3. Chọn cột dùng để tách file</label>
+        <select id="columnSelect"></select>
+      </div>
+      <div class="form-group">
+        <label for="prefixInput">4. Tiền tố tên file xuất ra (Tùy chọn)</label>
+        <input type="text" id="prefixInput" placeholder="VD: BaoCao_" />
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="normalizeCheck" checked />
+      <label for="normalizeCheck" style="font-weight: 400; cursor: pointer;">
+        Gộp các tên giống nhau nhưng lệch chữ hoa/thường hoặc dư khoảng trắng (VD: "Kế toán" & "kế toán ")
+      </label>
+    </div>
+
+    <div class="preview-box" id="previewBox">
+      <div class="preview-title" id="previewSummary">Xem trước danh sách file sẽ tách:</div>
+      <div class="tag-list" id="tagList"></div>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <button class="btn" id="processBtn">Tách File & Tải Xuống (.ZIP)</button>
+    </div>
+    <div class="status" id="statusMsg"></div>
+  </div>
+</div>
+
+<script>
+  let workbook = null;
+  let currentSheetRows = [];
+  let originalFileName = "DuLieu";
+
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const controls = document.getElementById('controls');
+  const sheetSelect = document.getElementById('sheetSelect');
+  const headerRowInput = document.getElementById('headerRowInput');
+  const columnSelect = document.getElementById('columnSelect');
+  const prefixInput = document.getElementById('prefixInput');
+  const normalizeCheck = document.getElementById('normalizeCheck');
+  const tagList = document.getElementById('tagList');
+  const previewSummary = document.getElementById('previewSummary');
+  const processBtn = document.getElementById('processBtn');
+  const statusMsg = document.getElementById('statusMsg');
+
+  // Xử lý kéo thả & chọn file
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFile(e.target.files[0]);
+  });
+
+  function handleFile(file) {
+    originalFileName = file.name.replace(/\.[^/.]+$/, "");
+    document.getElementById('fileNameDisplay').textContent = `Đã chọn: ${file.name}`;
+    prefixInput.value = `${originalFileName}_`;
+    statusMsg.textContent = "";
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const data = new Uint8Array(e.target.result);
+      workbook = XLSX.read(data, { type: 'array' });
+
+      // Đổ danh sách Sheet
+      sheetSelect.innerHTML = "";
+      workbook.SheetNames.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        sheetSelect.appendChild(opt);
+      });
+
+      controls.style.display = 'block';
+      loadSheetData();
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function loadSheetData() {
+    const sheetName = sheetSelect.value;
+    const worksheet = workbook.Sheets[sheetName];
+    // Đọc toàn bộ sheet dưới dạng mảng 2 chiều (giữ nguyên cả các dòng trống/tiêu đề trên cùng)
+    currentSheetRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
+    updateColumns();
+  }
+
+  function updateColumns() {
+    const headerIdx = Math.max(0, (parseInt(headerRowInput.value, 10) || 1) - 1);
+    const headerRow = currentSheetRows[headerIdx] || [];
+
+    columnSelect.innerHTML = "";
+    headerRow.forEach((cellValue, colIndex) => {
+      const colLetter = XLSX.utils.encode_col(colIndex);
+      const label = cellValue ? `Cột ${colLetter} - ${cellValue}` : `Cột ${colLetter} (Trống)`;
+      const opt = document.createElement('option');
+      opt.value = colIndex;
+      opt.textContent = label;
+      columnSelect.appendChild(opt);
+    });
+
+    updatePreview();
+  }
+
+  function groupData() {
+    const headerIdx = Math.max(0, (parseInt(headerRowInput.value, 10) || 1) - 1);
+    const colIdx = parseInt(columnSelect.value, 10);
+    const shouldNormalize = normalizeCheck.checked;
+
+    const topRows = currentSheetRows.slice(0, headerIdx + 1); // Giữ nguyên tiêu đề công ty + dòng header
+    const dataRows = currentSheetRows.slice(headerIdx + 1);
+
+    const groups = new Map();
+
+    dataRows.forEach(row => {
+      // Bỏ qua dòng hoàn toàn trống
+      const isEmptyRow = row.every(cell => cell === "" || cell === null || cell === undefined);
+      if (isEmptyRow) return;
+
+      let rawVal = row[colIdx] !== undefined && row[colIdx] !== null ? String(row[colIdx]) : "";
+      let displayVal = rawVal.trim() || "Khong_Xac_Dinh";
+      let groupKey = shouldNormalize ? displayVal.toLowerCase() : displayVal;
+
+      if (!groups.has(groupKey)) {
+        groups.set(groupKey, {
+          name: displayVal,
+          rows: []
+        });
+      }
+      groups.get(groupKey).rows.push(row);
+    });
+
+    return { topRows, groups };
+  }
+
+  function updatePreview() {
+    const { groups } = groupData();
+    tagList.innerHTML = "";
+    previewSummary.textContent = `Sẽ tạo ra ${groups.size} file Excel tương ứng với các nhóm sau:`;
+
+    groups.forEach(group => {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = `${group.name} (${group.rows.length} dòng)`;
+      tagList.appendChild(span);
+    });
+  }
+
+  // Làm sạch ký tự cấm trong tên file Windows
+  function sanitizeFileName(name) {
+    return name.replace(/[\/:*?"<>|]/g, "_").trim();
+  }
+
+  // Lắng nghe thay đổi cấu hình
+  sheetSelect.addEventListener('change', loadSheetData);
+  headerRowInput.addEventListener('input', updateColumns);
+  columnSelect.addEventListener('change', updatePreview);
+  normalizeCheck.addEventListener('change', updatePreview);
+
+  // Xuất file ZIP
+  processBtn.addEventListener('click', async () => {
+    const { topRows, groups } = groupData();
+    if (groups.size === 0) {
+      alert("Không có dữ liệu hợp lệ để tách!");
+      return;
+    }
+
+    processBtn.disabled = true;
+    statusMsg.textContent = "Đang đóng gói các file Excel...";
+
+    try {
+      const zip = new JSZip();
+      const prefix = sanitizeFileName(prefixInput.value || "");
+      const sheetName = sheetSelect.value;
+      const usedFileNames = new Set();
+
+      groups.forEach(group => {
+        const finalRows = [...topRows, ...group.rows];
+        const newWs = XLSX.utils.aoa_to_sheet(finalRows);
+
+        // Tự động căn chỉnh độ rộng cột cơ bản cho dễ đọc
+        const colWidths = topRows[topRows.length - 1].map((_, cIdx) => {
+          let maxLen = 12;
+          finalRows.slice(topRows.length - 1).forEach(r => {
+            const val = r[cIdx] ? String(r[cIdx]) : "";
+            if (val.length > maxLen) maxLen = Math.min(val.length + 3, 45);
+          });
+          return { wch: maxLen };
+        });
+        newWs['!cols'] = colWidths;
+
+        const newWb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(newWb, newWs, sheetName);
+
+        const excelBuffer = XLSX.write(newWb, { bookType: 'xlsx', type: 'array' });
+
+        // Tránh trùng tên file
+        let safeGroupName = sanitizeFileName(group.name);
+        let fileName = `${prefix}${safeGroupName}.xlsx`;
+        let counter = 1;
+        while (usedFileNames.has(fileName.toLowerCase())) {
+          fileName = `${prefix}${safeGroupName}_${counter}.xlsx`;
+          counter++;
+        }
+        usedFileNames.add(fileName.toLowerCase());
+
+        zip.file(fileName, excelBuffer);
+      });
+
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const downloadUrl = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = `${originalFileName}_DaTach.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(downloadUrl);
+
+      statusMsg.textContent = `Hoàn tất! Đã tải xuống ${groups.size} file Excel trong gói ZIP.`;
+    } catch (err) {
+      console.error(err);
+      alert("Có lỗi xảy ra khi xử lý file: " + err.message);
+      statusMsg.textContent = "";
+    } finally {
+      processBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
