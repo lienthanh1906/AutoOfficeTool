@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Cổng Tiện Ích Nội Bộ — Liên Thành</title>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=sDx-RMv6mDm4RK_CwHbKfBYu1kaxwco6XS--u3KvFIBOe3QNfRgsfI8ZjyZllDuU95ggjSOcy6b2ukeYXYukN4rloNIW6QqTpa0AtLnP9HNcEhT9-NTQajqa0mwYLqc2aWkLav_k2UHIQo3ldNnzOMlHZzzaB8IUFPf-iDMq2Kq9N9XhYh2tu0zblMDJy2SzPfbkKQguHrkxonRfPBAhTql36gO_Q36XUUyy3gCvAol1DBXhNIgDUVCqZJZrsMQQlvlgXwWk3ldoePcVsjlzdMiLhNjBzdBDKCT7dBU3NOtEvWC6KNdDCaoRACJtReQq" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaVltRTBPV0ZsTXpOaU1XVm1PV1JpTURBd05qWXhZemhrTW1Rd1pEUTFNREE0WlRFNE9USTVZbVl5T1dSbU9XTVNDeElIRUxxTWc2aU1DQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Nfyp1aZAv2HfwwdIizpOWQ82ZesDPUtuLwHR_yQRjzPAvxPDA6W42N7GjFapOoEy0kl0-0oXQbN9sZphN5yqhzw1LNz9Q8O7we2FGsKMhCM10QLrlaEdgD2QEq9aFnhREk85T-HtQwE5DUMFsuNapoAxZ-UZOkWISSwBCte06zFMlieXaR82cm7W3wIcv60ye-fB8Y8MTXMy4wuqt4eua_132kIcWWXr7UMs7ha94DuwrsJwkP8-LL27yOSHp3S7jrps5A2PTjYdohlPbote4J0-yty6v4483qtY-grsfiy9tg6Wk8Ikvb9KPEZc3ej1" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05EVTVZVE15Tm1Jd05tTmxNREEzTURBd05qWXhZemxsTVRNd01EWmlaakE0WlRFNFl6TTBaV1l3WW1abFlUQVNDeElIRUxxTWc2aU1DQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
     :root {
       --primary: #0f4c81;
       --primary-light: #e0f2fe;
@@ -93,19 +93,26 @@
       padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; position: relative;
     }
-    .tool-card:hover {
+    .tool-card:not(.is-disabled):hover {
       transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); border-color: #93c5fd;
+    }
+    .tool-card.is-disabled {
+      background: #f8fafc; border-color: #e2e8f0;
     }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cat-badge {
       font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
       background: var(--primary-light); color: var(--primary);
     }
-    .status-dot { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+    .tool-card.is-disabled .cat-badge {
+      background: #e2e8f0; color: #475569;
+    }
+    .status-dot { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
     .status-ready { color: var(--success); }
     .status-soon { color: #d97706; }
 
     .tool-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    .tool-card.is-disabled .tool-title { color: #475569; }
     .tool-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.5; flex: 1; }
 
     .card-footer { display: flex; gap: 8px; align-items: center; }
@@ -114,8 +121,18 @@
       background: #f8fafc; border: 1px solid #cbd5e1; color: var(--primary);
       font-size: 14px; font-weight: 600; transition: all 0.15s;
     }
-    .tool-card:hover .open-link:not(.disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .open-link.disabled { opacity: 0.55; pointer-events: none; background: #f1f5f9; color: #64748b; }
+    .tool-card:not(.is-disabled):hover .open-link { background: var(--primary); color: #fff; border-color: var(--primary); }
+    
+    /* Vô hiệu hóa hoàn toàn thao tác click cho nút chưa sẵn sàng */
+    .open-link.disabled {
+      opacity: 0.65;
+      pointer-events: none;
+      cursor: not-allowed;
+      user-select: none;
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
 
     .delete-btn {
       display: none; padding: 10px 12px; border-radius: 8px; border: 1px solid #fecaca;
@@ -211,7 +228,7 @@
 
   <!-- Danh sách công cụ -->
   <div class="tools-grid" id="toolsGrid">
-    <div class="state-box">Đang tải danh sách công cụ...</div>
+    <div class="state-box">Đang kiểm tra trạng thái các công cụ...</div>
   </div>
 </main>
 
@@ -234,11 +251,11 @@
     <p>Nhập thông tin kho lưu trữ (Repository) và GitHub Personal Access Token (quyền <code>Contents: Read & Write</code>) để thêm hoặc xóa trực tiếp các file tool HTML.</p>
     <div class="form-group">
       <label>GitHub Username / Tổ chức</label>
-      <input type="text" id="cfgOwner" placeholder="VD: nguyenchikien" />
+      <input type="text" id="cfgOwner" placeholder="VD: lienthanh1906" />
     </div>
     <div class="form-group">
       <label>Tên Repository</label>
-      <input type="text" id="cfgRepo" placeholder="VD: bo-cong-cu-noi-bo" />
+      <input type="text" id="cfgRepo" placeholder="VD: AutoOfficeTools" />
     </div>
     <div class="form-group">
       <label>Nhánh (Branch)</label>
@@ -290,38 +307,35 @@
 
 <script>
   // =========================================================================
-  // 1. CẤU HÌNH MẶC ĐỊNH (Điền sẵn username & repo của bạn ở đây nếu muốn)
+  // 1. CẤU HÌNH MẶC ĐỊNH CHO REPO CỦA LIÊN THÀNH
   // =========================================================================
   const DEFAULT_REPO = {
-    owner: "",   // VD: "kiennguyen-it" (Để trống trang sẽ tự nhận diện từ URL *.github.io)
-    repo: "",    // VD: "tien-ich-noi-bo"
+    owner: "lienthanh1906",
+    repo: "AutoOfficeTools",
     branch: "main"
   };
 
-  // Danh sách dự phòng (hiển thị khi mở offline từ ổ cứng hoặc chưa kết nối GitHub)
-  const FALLBACK_TOOLS = [
+  // Danh sách các công cụ khai báo trước (Trạng thái sẵn sàng sẽ tự động kiểm tra file thực tế)
+  const PLANNED_TOOLS = [
     {
       file: "tach-excel.html",
       path: "tools/tach-excel.html",
       title: "Tách File Excel Theo Phòng Ban / Nhóm",
       category: "Xử lý Excel",
-      desc: "Tải lên 1 file Excel tổng, tự động lọc và tách thành gói ZIP chứa các file riêng cho từng phòng ban, giữ nguyên dòng tiêu đề.",
-      ready: true
+      desc: "Tải lên 1 file Excel tổng, tự động lọc và tách thành gói ZIP chứa các file riêng cho từng phòng ban, giữ nguyên dòng tiêu đề."
     },
     {
       file: "gop-grab.html",
       path: "tools/gop-grab.html",
       title: "Gộp & Chuẩn Hóa Báo Cáo Grab",
       category: "Kế toán - Thanh toán",
-      desc: "Ghép 2 bảng báo cáo Grab Chở người và Grab Giao hàng thành 1 bảng thanh toán chuẩn duy nhất.",
-      ready: false
+      desc: "Ghép 2 bảng báo cáo Grab Chở người và Grab Giao hàng thành 1 bảng thanh toán chuẩn duy nhất."
     }
   ];
 
   let allTools = [];
   let currentCategory = "ALL";
 
-  // Tự động nhận diện owner/repo từ URL GitHub Pages (https://<owner>.github.io/<repo>/)
   function getRepoInfo() {
     const saved = JSON.parse(localStorage.getItem("lt_portal_cfg") || "{}");
     let owner = saved.owner || DEFAULT_REPO.owner;
@@ -337,74 +351,100 @@
     return { owner, repo, branch, token };
   }
 
-  // Tải danh sách file từ thư mục tools/ qua GitHub API
+  // Hàm kiểm tra trực tiếp file HTML có thực sự tồn tại trên web server hay không (HEAD/GET request)
+  async function verifyFileExistsOnWeb(relativePath) {
+    if (window.location.protocol === "file:") return false;
+    try {
+      const res = await fetch(`${relativePath}?chk=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      if (res.ok) return true;
+      // Fallback nếu server không hỗ trợ HEAD
+      const getRes = await fetch(`${relativePath}?chk=${Date.now()}`, { method: "GET", cache: "no-store" });
+      return getRes.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Tải danh sách từ GitHub API và kiểm tra sự tồn tại thực tế của từng file
   async function loadTools() {
     const { owner, repo, branch, token } = getRepoInfo();
-    if (!owner || !repo) {
-      allTools = [...FALLBACK_TOOLS];
-      renderTools();
-      return;
-    }
+    let githubFilesMap = new Map();
 
-    try {
-      const headers = { "Accept": "application/vnd.github.v3+json" };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
+    // Bước 1: Quét thư mục tools/ trên GitHub API để lấy danh sách file & metadata
+    if (owner && repo) {
+      try {
+        const headers = { "Accept": "application/vnd.github.v3+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
 
-      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/tools?ref=${branch}&t=${Date.now()}`, { headers });
-      if (!res.ok) throw new Error("Chưa có thư mục tools/ hoặc repo private chưa nhập token");
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/tools?ref=${branch}&t=${Date.now()}`, { headers });
+        if (res.ok) {
+          const files = await res.json();
+          const htmlFiles = files.filter(f => f.type === "file" && f.name.endsWith(".html"));
 
-      const files = await res.json();
-      const htmlFiles = files.filter(f => f.type === "file" && f.name.endsWith(".html"));
+          await Promise.all(htmlFiles.map(async (f) => {
+            const plannedMatch = PLANNED_TOOLS.find(pt => pt.file === f.name);
+            let title = plannedMatch ? plannedMatch.title : f.name.replace(".html", "");
+            let desc = plannedMatch ? plannedMatch.desc : "Công cụ tiện ích xử lý trực tiếp trên trình duyệt.";
+            let category = plannedMatch ? plannedMatch.category : "Xử lý Excel";
 
-      if (htmlFiles.length === 0) {
-        allTools = [...FALLBACK_TOOLS];
-        renderTools();
-        return;
-      }
+            try {
+              const rawRes = await fetch(f.download_url);
+              const htmlText = await rawRes.text();
+              const doc = new DOMParser().parseFromString(htmlText, "text/html");
+              const parsedTitle = doc.querySelector("title")?.textContent?.trim();
+              const parsedDesc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim();
+              const parsedCat = doc.querySelector('meta[name="category"]')?.getAttribute("content")?.trim();
 
-      // Đọc metadata (<title>, <meta description>, <meta category>) từ từng file HTML
-      const loaded = await Promise.all(htmlFiles.map(async (f) => {
-        const fallbackMatch = FALLBACK_TOOLS.find(ft => ft.file === f.name);
-        let title = fallbackMatch ? fallbackMatch.title : f.name.replace(".html", "");
-        let desc = fallbackMatch ? fallbackMatch.desc : "Công cụ tiện ích xử lý trực tiếp trên trình duyệt.";
-        let category = fallbackMatch ? fallbackMatch.category : "Xử lý Excel";
+              if (parsedTitle) title = parsedTitle;
+              if (parsedDesc) desc = parsedDesc;
+              if (parsedCat) category = parsedCat;
+            } catch (e) { /* Bỏ qua nếu không đọc được raw */ }
 
-        try {
-          const rawRes = await fetch(f.download_url);
-          const htmlText = await rawRes.text();
-          const doc = new DOMParser().parseFromString(htmlText, "text/html");
-          const parsedTitle = doc.querySelector("title")?.textContent?.trim();
-          const parsedDesc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim();
-          const parsedCat = doc.querySelector('meta[name="category"]')?.getAttribute("content")?.trim();
-
-          if (parsedTitle) title = parsedTitle;
-          if (parsedDesc) desc = parsedDesc;
-          if (parsedCat) category = parsedCat;
-        } catch (e) { /* Bỏ qua nếu không đọc được raw */ }
-
-        return {
-          file: f.name,
-          path: f.path,
-          sha: f.sha,
-          title,
-          desc,
-          category,
-          ready: true
-        };
-      }));
-
-      // Bổ sung các tool "Sắp ra mắt" trong fallback nếu chưa có file thật
-      FALLBACK_TOOLS.forEach(ft => {
-        if (!ft.ready && !loaded.some(item => item.file === ft.file)) {
-          loaded.push(ft);
+            githubFilesMap.set(f.name, {
+              file: f.name,
+              path: f.path,
+              sha: f.sha,
+              title,
+              desc,
+              category,
+              inRepo: true
+            });
+          }));
         }
-      });
-
-      allTools = loaded;
-    } catch (err) {
-      console.warn("Dùng danh sách mặc định:", err.message);
-      allTools = [...FALLBACK_TOOLS];
+      } catch (err) {
+        console.warn("Không gọi được GitHub API, chuyển sang kiểm tra trực tiếp file:", err.message);
+      }
     }
+
+    // Bước 2: Gộp danh sách PLANNED_TOOLS và các file mới phát hiện trong thư mục tools/
+    const combinedList = [];
+    const processedFiles = new Set();
+
+    for (const pt of PLANNED_TOOLS) {
+      processedFiles.add(pt.file);
+      if (githubFilesMap.has(pt.file)) {
+        combinedList.push(githubFilesMap.get(pt.file));
+      } else {
+        combinedList.push({ ...pt, inRepo: false });
+      }
+    }
+
+    for (const [fileName, item] of githubFilesMap.entries()) {
+      if (!processedFiles.has(fileName)) {
+        combinedList.push(item);
+      }
+    }
+
+    // Bước 3: Kiểm tra thực tế từng file xem đã sẵn sàng truy cập được chưa
+    // (Nếu đã có trong GitHub API HOẶC tồn tại thực tế trên đường dẫn web -> ready = true; ngược lại -> ready = false)
+    allTools = await Promise.all(combinedList.map(async (tool) => {
+      const existsOnWeb = await verifyFileExistsOnWeb(tool.path);
+      const isReady = Boolean(tool.inRepo || existsOnWeb);
+      return {
+        ...tool,
+        ready: isReady
+      };
+    }));
 
     renderTools();
   }
@@ -428,21 +468,22 @@
     }
 
     grid.innerHTML = filtered.map(t => `
-      <div class="tool-card">
+      <div class="tool-card ${t.ready ? '' : 'is-disabled'}">
         <div>
           <div class="card-top">
             <span class="cat-badge">${t.category}</span>
             <span class="status-dot ${t.ready ? 'status-ready' : 'status-soon'}">
-              ${t.ready ? '● Sẵn sàng' : '○ Sắp ra mắt'}
+              ${t.ready ? '● Sẵn sàng' : '○ Chưa sẵn sàng'}
             </span>
           </div>
           <h3 class="tool-title">${t.title}</h3>
           <p class="tool-desc">${t.desc}</p>
         </div>
         <div class="card-footer">
-          <a href="${t.path}" class="open-link ${t.ready ? '' : 'disabled'}">
-            ${t.ready ? 'Mở công cụ →' : 'Đang phát triển'}
-          </a>
+          ${t.ready
+            ? `<a href="${t.path}" class="open-link">Mở công cụ →</a>`
+            : `<span class="open-link disabled" aria-disabled="true" title="Công cụ này chưa có file hoặc đang phát triển">Đang phát triển</span>`
+          }
           ${t.sha ? `<button class="delete-btn" onclick="deleteTool('${t.path}', '${t.sha}', '${t.title}')">Xóa</button>` : ''}
         </div>
       </div>
@@ -518,7 +559,7 @@
     document.getElementById(id).classList.remove("open");
   }
 
-  // Tự động đọc thẻ <title> khi Admin chọn file HTML để đỡ phải gõ lại
+  // Tự động đọc thẻ <title> khi Admin chọn file HTML
   document.getElementById("newToolFile").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -537,7 +578,6 @@
     reader.readAsText(file, "UTF-8");
   });
 
-  // Mã hóa UTF-8 sang Base64 chuẩn cho GitHub API
   function utf8ToBase64(str) {
     const bytes = new TextEncoder().encode(str);
     let binString = "";
@@ -569,7 +609,6 @@
 
     try {
       let htmlContent = await file.text();
-      // Gắn/cập nhật thẻ <title>, <meta description>, <meta category> vào file HTML trước khi đẩy lên
       const doc = new DOMParser().parseFromString(htmlContent, "text/html");
       let titleEl = doc.querySelector("title");
       if (!titleEl) { titleEl = doc.createElement("title"); doc.head.appendChild(titleEl); }
@@ -586,7 +625,6 @@
 
       const finalHtml = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
 
-      // Kiểm tra xem file đã tồn tại chưa để lấy SHA (nếu ghi đè cập nhật)
       let existingSha = null;
       const checkRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${targetPath}?ref=${branch}`, {
         headers: { "Authorization": `Bearer ${token}` }
