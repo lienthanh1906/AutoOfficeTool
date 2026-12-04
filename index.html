@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cổng Tiện Ích Nội Bộ — Liên Thành</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=sDx-RMv6mDm4RK_CwHbKfBYu1kaxwco6XS--u3KvFIBOe3QNfRgsfI8ZjyZllDuU95ggjSOcy6b2ukeYXYukN4rloNIW6QqTpa0AtLnP9HNcEhT9-NTQajqa0mwYLqc2aWkLav_k2UHIQo3ldNnzOMlHZzzaB8IUFPf-iDMq2Kq9N9XhYh2tu0zblMDJy2SzPfbkKQguHrkxonRfPBAhTql36gO_Q36XUUyy3gCvAol1DBXhNIgDUVCqZJZrsMQQlvlgXwWk3ldoePcVsjlzdMiLhNjBzdBDKCT7dBU3NOtEvWC6KNdDCaoRACJtReQq" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaVltRTBPV0ZsTXpOaU1XVm1PV1JpTURBd05qWXhZemhrTW1Rd1pEUTFNREE0WlRFNE9USTVZbVl5T1dSbU9XTVNDeElIRUxxTWc2aU1DQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #0369a1 100%);
+      color: #fff; padding: 28px 20px 36px; box-shadow: 0 4px 12px rgba(15, 76, 129, 0.15);
+    }
+    .header-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+    .company-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85; font-weight: 600; margin-bottom: 6px; }
+    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+    .header-desc { margin: 0; font-size: 14px; opacity: 0.9; max-width: 620px; line-height: 1.5; }
+    .security-badge {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px; border-radius: 99px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Main Container */
+    main { max-width: 1040px; width: 100%; margin: -18px auto 40px; padding: 0 20px; flex: 1; }
+
+    /* Search & Filter Bar */
+    .toolbar {
+      background: var(--card); border-radius: 12px; padding: 14px 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .search-box { flex: 1; min-width: 240px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 10px 14px 10px 38px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; color: #334155; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .pill:hover { background: #e2e8f0; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Admin Bar */
+    .admin-bar {
+      display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .admin-bar.visible { display: flex; }
+    .admin-info { font-size: 13.5px; color: #92400e; font-weight: 500; }
+    .admin-actions { display: flex; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px; border-radius: 8px; border: none; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #0c3d68; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+    }
+    .tool-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; position: relative;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); border-color: #93c5fd;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cat-badge {
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+      background: var(--primary-light); color: var(--primary);
+    }
+    .status-dot { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+    .status-ready { color: var(--success); }
+    .status-soon { color: #d97706; }
+
+    .tool-title { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    .tool-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.5; flex: 1; }
+
+    .card-footer { display: flex; gap: 8px; align-items: center; }
+    .open-link {
+      flex: 1; text-align: center; text-decoration: none; padding: 10px; border-radius: 8px;
+      background: #f8fafc; border: 1px solid #cbd5e1; color: var(--primary);
+      font-size: 14px; font-weight: 600; transition: all 0.15s;
+    }
+    .tool-card:hover .open-link:not(.disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .open-link.disabled { opacity: 0.55; pointer-events: none; background: #f1f5f9; color: #64748b; }
+
+    .delete-btn {
+      display: none; padding: 10px 12px; border-radius: 8px; border: 1px solid #fecaca;
+      background: #fef2f2; color: var(--danger); cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    body.is-admin .delete-btn { display: inline-block; }
+
+    /* Empty / Loading State */
+    .state-box {
+      grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+      background: var(--card); border-radius: 12px; border: 1px dashed #cbd5e1; color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); background: #fff; padding: 18px 20px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .admin-trigger {
+      background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 12.5px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px;
+    }
+    .admin-trigger:hover { color: var(--primary); background: #f1f5f9; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; width: 100%; max-width: 480px;
+      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 18px; }
+    .modal p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .msg-status { font-size: 13px; margin-top: 10px; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="company-tag">Công ty Cổ phần Chế biến Thủy hải sản Liên Thành</div>
+      <h1>Cổng Tiện Ích Văn Phòng & Tự Động Hóa</h1>
+      <p class="header-desc">Tập hợp các công cụ xử lý nhanh Excel, đối chiếu dữ liệu và biểu mẫu nội bộ. Hoạt động trực tiếp trên trình duyệt máy tính & điện thoại.</p>
+    </div>
+    <div class="security-badge">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+      </svg>
+      100% xử lý cục bộ — Không lưu dữ liệu lên server
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Thanh công cụ Admin (chỉ hiện khi đã đăng nhập Token) -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-info" id="adminRepoLabel">Chế độ Quản trị viên đang bật</div>
+    <div class="admin-actions">
+      <button class="btn btn-primary" onclick="openUploadModal()">+ Thêm Tool HTML Mới</button>
+      <button class="btn btn-outline" onclick="openConfigModal()">Cấu hình Repo</button>
+      <button class="btn btn-danger" onclick="logoutAdmin()">Thoát Admin</button>
+    </div>
+  </div>
+
+  <!-- Tìm kiếm & Lọc nhóm -->
+  <div class="toolbar">
+    <div class="search-box">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Tìm nhanh công cụ (VD: tách excel, grab, hóa đơn...)" />
+    </div>
+    <div class="filter-pills" id="categoryPills">
+      <button class="pill active" data-cat="ALL">Tất cả</button>
+      <button class="pill" data-cat="Xử lý Excel">Xử lý Excel</button>
+      <button class="pill" data-cat="Kế toán - Thanh toán">Kế toán - Thanh toán</button>
+      <button class="pill" data-cat="Hành chính - Nhân sự">Hành chính - Nhân sự</button>
+    </div>
+  </div>
+
+  <!-- Danh sách công cụ -->
+  <div class="tools-grid" id="toolsGrid">
+    <div class="state-box">Đang tải danh sách công cụ...</div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Công ty Cổ phần Chế biến Thủy hải sản Liên Thành — Bộ phận CNTT</div>
+    <button class="admin-trigger" onclick="handleAdminClick()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+      </svg>
+      <span id="adminTriggerText">Quản trị</span>
+    </button>
+  </div>
+</footer>
+
+<!-- Modal Cấu hình / Đăng nhập Admin -->
+<div class="modal-backdrop" id="configModal">
+  <div class="modal">
+    <h2>Đăng nhập Quản trị GitHub</h2>
+    <p>Nhập thông tin kho lưu trữ (Repository) và GitHub Personal Access Token (quyền <code>Contents: Read & Write</code>) để thêm hoặc xóa trực tiếp các file tool HTML.</p>
+    <div class="form-group">
+      <label>GitHub Username / Tổ chức</label>
+      <input type="text" id="cfgOwner" placeholder="VD: nguyenchikien" />
+    </div>
+    <div class="form-group">
+      <label>Tên Repository</label>
+      <input type="text" id="cfgRepo" placeholder="VD: bo-cong-cu-noi-bo" />
+    </div>
+    <div class="form-group">
+      <label>Nhánh (Branch)</label>
+      <input type="text" id="cfgBranch" value="main" placeholder="main" />
+    </div>
+    <div class="form-group">
+      <label>Personal Access Token (Lưu cục bộ trên máy này)</label>
+      <input type="password" id="cfgToken" placeholder="github_pat_..." />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('configModal')">Đóng</button>
+      <button class="btn btn-primary" onclick="saveAdminConfig()">Lưu & Kích hoạt</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Upload Tool Mới -->
+<div class="modal-backdrop" id="uploadModal">
+  <div class="modal">
+    <h2>Thêm Tool HTML Mới Lên Cổng</h2>
+    <p>File sẽ được đẩy tự động vào thư mục <code>tools/</code> trên GitHub và hiển thị nút ngay trên trang chủ.</p>
+    <div class="form-group">
+      <label>Chọn file công cụ (.html)</label>
+      <input type="file" id="newToolFile" accept=".html" />
+    </div>
+    <div class="form-group">
+      <label>Tên hiển thị trên nút</label>
+      <input type="text" id="newToolTitle" placeholder="VD: Gộp & Chuẩn Hóa Báo Cáo Grab" />
+    </div>
+    <div class="form-group">
+      <label>Phân nhóm nghiệp vụ</label>
+      <select id="newToolCategory">
+        <option value="Xử lý Excel">Xử lý Excel</option>
+        <option value="Kế toán - Thanh toán">Kế toán - Thanh toán</option>
+        <option value="Hành chính - Nhân sự">Hành chính - Nhân sự</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mô tả ngắn gọn chức năng</label>
+      <textarea id="newToolDesc" rows="2" placeholder="VD: Ghép 2 file Excel Grab Chở người và Giao hàng thành 1 bảng thanh toán chuẩn."></textarea>
+    </div>
+    <div class="msg-status" id="uploadStatus"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('uploadModal')">Hủy</button>
+      <button class="btn btn-primary" id="btnSubmitUpload" onclick="uploadNewTool()">Đẩy Lên GitHub</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. CẤU HÌNH MẶC ĐỊNH (Điền sẵn username & repo của bạn ở đây nếu muốn)
+  // =========================================================================
+  const DEFAULT_REPO = {
+    owner: "",   // VD: "kiennguyen-it" (Để trống trang sẽ tự nhận diện từ URL *.github.io)
+    repo: "",    // VD: "tien-ich-noi-bo"
+    branch: "main"
+  };
+
+  // Danh sách dự phòng (hiển thị khi mở offline từ ổ cứng hoặc chưa kết nối GitHub)
+  const FALLBACK_TOOLS = [
+    {
+      file: "tach-excel.html",
+      path: "tools/tach-excel.html",
+      title: "Tách File Excel Theo Phòng Ban / Nhóm",
+      category: "Xử lý Excel",
+      desc: "Tải lên 1 file Excel tổng, tự động lọc và tách thành gói ZIP chứa các file riêng cho từng phòng ban, giữ nguyên dòng tiêu đề.",
+      ready: true
+    },
+    {
+      file: "gop-grab.html",
+      path: "tools/gop-grab.html",
+      title: "Gộp & Chuẩn Hóa Báo Cáo Grab",
+      category: "Kế toán - Thanh toán",
+      desc: "Ghép 2 bảng báo cáo Grab Chở người và Grab Giao hàng thành 1 bảng thanh toán chuẩn duy nhất.",
+      ready: false
+    }
+  ];
+
+  let allTools = [];
+  let currentCategory = "ALL";
+
+  // Tự động nhận diện owner/repo từ URL GitHub Pages (https://<owner>.github.io/<repo>/)
+  function getRepoInfo() {
+    const saved = JSON.parse(localStorage.getItem("lt_portal_cfg") || "{}");
+    let owner = saved.owner || DEFAULT_REPO.owner;
+    let repo = saved.repo || DEFAULT_REPO.repo;
+    let branch = saved.branch || DEFAULT_REPO.branch || "main";
+    let token = saved.token || "";
+
+    if ((!owner || !repo) && window.location.hostname.endsWith(".github.io")) {
+      owner = window.location.hostname.split(".")[0];
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      if (pathParts.length > 0) repo = pathParts[0];
+    }
+    return { owner, repo, branch, token };
+  }
+
+  // Tải danh sách file từ thư mục tools/ qua GitHub API
+  async function loadTools() {
+    const { owner, repo, branch, token } = getRepoInfo();
+    if (!owner || !repo) {
+      allTools = [...FALLBACK_TOOLS];
+      renderTools();
+      return;
+    }
+
+    try {
+      const headers = { "Accept": "application/vnd.github.v3+json" };
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/tools?ref=${branch}&t=${Date.now()}`, { headers });
+      if (!res.ok) throw new Error("Chưa có thư mục tools/ hoặc repo private chưa nhập token");
+
+      const files = await res.json();
+      const htmlFiles = files.filter(f => f.type === "file" && f.name.endsWith(".html"));
+
+      if (htmlFiles.length === 0) {
+        allTools = [...FALLBACK_TOOLS];
+        renderTools();
+        return;
+      }
+
+      // Đọc metadata (<title>, <meta description>, <meta category>) từ từng file HTML
+      const loaded = await Promise.all(htmlFiles.map(async (f) => {
+        const fallbackMatch = FALLBACK_TOOLS.find(ft => ft.file === f.name);
+        let title = fallbackMatch ? fallbackMatch.title : f.name.replace(".html", "");
+        let desc = fallbackMatch ? fallbackMatch.desc : "Công cụ tiện ích xử lý trực tiếp trên trình duyệt.";
+        let category = fallbackMatch ? fallbackMatch.category : "Xử lý Excel";
+
+        try {
+          const rawRes = await fetch(f.download_url);
+          const htmlText = await rawRes.text();
+          const doc = new DOMParser().parseFromString(htmlText, "text/html");
+          const parsedTitle = doc.querySelector("title")?.textContent?.trim();
+          const parsedDesc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim();
+          const parsedCat = doc.querySelector('meta[name="category"]')?.getAttribute("content")?.trim();
+
+          if (parsedTitle) title = parsedTitle;
+          if (parsedDesc) desc = parsedDesc;
+          if (parsedCat) category = parsedCat;
+        } catch (e) { /* Bỏ qua nếu không đọc được raw */ }
+
+        return {
+          file: f.name,
+          path: f.path,
+          sha: f.sha,
+          title,
+          desc,
+          category,
+          ready: true
+        };
+      }));
+
+      // Bổ sung các tool "Sắp ra mắt" trong fallback nếu chưa có file thật
+      FALLBACK_TOOLS.forEach(ft => {
+        if (!ft.ready && !loaded.some(item => item.file === ft.file)) {
+          loaded.push(ft);
+        }
+      });
+
+      allTools = loaded;
+    } catch (err) {
+      console.warn("Dùng danh sách mặc định:", err.message);
+      allTools = [...FALLBACK_TOOLS];
+    }
+
+    renderTools();
+  }
+
+  function renderTools() {
+    const grid = document.getElementById("toolsGrid");
+    const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    const filtered = allTools.filter(t => {
+      const matchCat = currentCategory === "ALL" || t.category === currentCategory;
+      const matchKey = !keyword ||
+        t.title.toLowerCase().includes(keyword) ||
+        t.desc.toLowerCase().includes(keyword) ||
+        t.category.toLowerCase().includes(keyword);
+      return matchCat && matchKey;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="state-box">Không tìm thấy công cụ nào phù hợp với từ khóa "${keyword}".</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(t => `
+      <div class="tool-card">
+        <div>
+          <div class="card-top">
+            <span class="cat-badge">${t.category}</span>
+            <span class="status-dot ${t.ready ? 'status-ready' : 'status-soon'}">
+              ${t.ready ? '● Sẵn sàng' : '○ Sắp ra mắt'}
+            </span>
+          </div>
+          <h3 class="tool-title">${t.title}</h3>
+          <p class="tool-desc">${t.desc}</p>
+        </div>
+        <div class="card-footer">
+          <a href="${t.path}" class="open-link ${t.ready ? '' : 'disabled'}">
+            ${t.ready ? 'Mở công cụ →' : 'Đang phát triển'}
+          </a>
+          ${t.sha ? `<button class="delete-btn" onclick="deleteTool('${t.path}', '${t.sha}', '${t.title}')">Xóa</button>` : ''}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Lọc & Tìm kiếm
+  document.getElementById("searchInput").addEventListener("input", renderTools);
+  document.getElementById("categoryPills").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("pill")) return;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    e.target.classList.add("active");
+    currentCategory = e.target.dataset.cat;
+    renderTools();
+  });
+
+  // =========================================================================
+  // 2. CHỨC NĂNG QUẢN TRỊ (ADMIN LOGIN / UPLOAD / XÓA QUA GITHUB API)
+  // =========================================================================
+  function checkAdminState() {
+    const { owner, repo, token } = getRepoInfo();
+    const isAdmin = Boolean(owner && repo && token);
+    document.body.classList.toggle("is-admin", isAdmin);
+    document.getElementById("adminBar").classList.toggle("visible", isAdmin);
+    document.getElementById("adminTriggerText").textContent = isAdmin ? "Admin (Đang bật)" : "Quản trị";
+    if (isAdmin) {
+      document.getElementById("adminRepoLabel").textContent = `Admin đang kết nối: ${owner}/${repo}`;
+    }
+  }
+
+  function handleAdminClick() {
+    openConfigModal();
+  }
+
+  function openConfigModal() {
+    const { owner, repo, branch, token } = getRepoInfo();
+    document.getElementById("cfgOwner").value = owner;
+    document.getElementById("cfgRepo").value = repo;
+    document.getElementById("cfgBranch").value = branch;
+    document.getElementById("cfgToken").value = token;
+    document.getElementById("configModal").classList.add("open");
+  }
+
+  function saveAdminConfig() {
+    const cfg = {
+      owner: document.getElementById("cfgOwner").value.trim(),
+      repo: document.getElementById("cfgRepo").value.trim(),
+      branch: document.getElementById("cfgBranch").value.trim() || "main",
+      token: document.getElementById("cfgToken").value.trim()
+    };
+    localStorage.setItem("lt_portal_cfg", JSON.stringify(cfg));
+    closeModal("configModal");
+    checkAdminState();
+    loadTools();
+  }
+
+  function logoutAdmin() {
+    const saved = JSON.parse(localStorage.getItem("lt_portal_cfg") || "{}");
+    delete saved.token;
+    localStorage.setItem("lt_portal_cfg", JSON.stringify(saved));
+    checkAdminState();
+  }
+
+  function openUploadModal() {
+    document.getElementById("uploadStatus").textContent = "";
+    document.getElementById("newToolFile").value = "";
+    document.getElementById("newToolTitle").value = "";
+    document.getElementById("newToolDesc").value = "";
+    document.getElementById("uploadModal").classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  // Tự động đọc thẻ <title> khi Admin chọn file HTML để đỡ phải gõ lại
+  document.getElementById("newToolFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const doc = new DOMParser().parseFromString(ev.target.result, "text/html");
+      const title = doc.querySelector("title")?.textContent?.trim();
+      const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim();
+      if (title && !document.getElementById("newToolTitle").value) {
+        document.getElementById("newToolTitle").value = title;
+      }
+      if (desc && !document.getElementById("newToolDesc").value) {
+        document.getElementById("newToolDesc").value = desc;
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  // Mã hóa UTF-8 sang Base64 chuẩn cho GitHub API
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binString = "";
+    bytes.forEach((b) => { binString += String.fromCharCode(b); });
+    return btoa(binString);
+  }
+
+  async function uploadNewTool() {
+    const fileInput = document.getElementById("newToolFile");
+    const title = document.getElementById("newToolTitle").value.trim();
+    const category = document.getElementById("newToolCategory").value;
+    const desc = document.getElementById("newToolDesc").value.trim();
+    const statusEl = document.getElementById("uploadStatus");
+    const btn = document.getElementById("btnSubmitUpload");
+
+    if (!fileInput.files.length || !title) {
+      alert("Vui lòng chọn file .html và nhập tên công cụ!");
+      return;
+    }
+
+    const { owner, repo, branch, token } = getRepoInfo();
+    const file = fileInput.files[0];
+    const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase();
+    const targetPath = `tools/${safeFileName}`;
+
+    btn.disabled = true;
+    statusEl.style.color = "#0369a1";
+    statusEl.textContent = "Đang xử lý metadata và đẩy file lên GitHub...";
+
+    try {
+      let htmlContent = await file.text();
+      // Gắn/cập nhật thẻ <title>, <meta description>, <meta category> vào file HTML trước khi đẩy lên
+      const doc = new DOMParser().parseFromString(htmlContent, "text/html");
+      let titleEl = doc.querySelector("title");
+      if (!titleEl) { titleEl = doc.createElement("title"); doc.head.appendChild(titleEl); }
+      titleEl.textContent = title;
+
+      const setMeta = (name, val) => {
+        if (!val) return;
+        let m = doc.querySelector(`meta[name="${name}"]`);
+        if (!m) { m = doc.createElement("meta"); m.setAttribute("name", name); doc.head.appendChild(m); }
+        m.setAttribute("content", val);
+      };
+      setMeta("description", desc);
+      setMeta("category", category);
+
+      const finalHtml = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+
+      // Kiểm tra xem file đã tồn tại chưa để lấy SHA (nếu ghi đè cập nhật)
+      let existingSha = null;
+      const checkRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${targetPath}?ref=${branch}`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json();
+        existingSha = existingData.sha;
+      }
+
+      const bodyPayload = {
+        message: `Cập nhật công cụ: ${title}`,
+        content: utf8ToBase64(finalHtml),
+        branch: branch
+      };
+      if (existingSha) bodyPayload.sha = existingSha;
+
+      const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${targetPath}`, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (!putRes.ok) {
+        const errJson = await putRes.json();
+        throw new Error(errJson.message || "Lỗi đẩy file lên GitHub");
+      }
+
+      statusEl.style.color = "#16a34a";
+      statusEl.textContent = "Thành công! Đã lưu lên GitHub. Trang chủ sẽ cập nhật sau vài giây.";
+      setTimeout(() => {
+        closeModal("uploadModal");
+        loadTools();
+      }, 1500);
+    } catch (err) {
+      statusEl.style.color = "#dc2626";
+      statusEl.textContent = "Lỗi: " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function deleteTool(path, sha, title) {
+    if (!confirm(`Bạn có chắc muốn xóa công cụ "${title}" khỏi kho GitHub?`)) return;
+    const { owner, repo, branch, token } = getRepoInfo();
+    try {
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: `Xóa công cụ: ${title}`,
+          sha: sha,
+          branch: branch
+        })
+      });
+      if (!res.ok) throw new Error("Không thể xóa file");
+      loadTools();
+    } catch (err) {
+      alert("Lỗi khi xóa: " + err.message);
+    }
+  }
+
+  // Khởi chạy
+  checkAdminState();
+  loadTools();
+</script>
+</body>
+</html>
